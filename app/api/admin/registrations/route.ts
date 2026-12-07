@@ -5,6 +5,7 @@ import { Resend } from 'resend'
 import QRCode from 'qrcode'
 
 const resend = new Resend(process.env.RESEND_API_KEY)
+const REGISTRATION_PAGE_SIZE = 500
 
 const VALID_STATUSES = [
   'Pending',
@@ -57,10 +58,7 @@ export async function GET(request: Request) {
     /* Load registrations                                                     */
     /* ---------------------------------------------------------------------- */
 
-    const { data, error } = await supabaseAdmin
-      .from('registrations')
-      .select(
-        `
+    const columns = `
         id,
         full_name,
         email,
@@ -94,20 +92,40 @@ export async function GET(request: Request) {
         vip_assessment_notes,
         vip_assessed_at,
         vip_assessed_by
-        `,
-      )
-      .order('created_at', { ascending: false })
+        `
 
-    if (error) {
-      console.error('Supabase error:', error)
+    const registrations = []
+    let page = 0
 
-      return NextResponse.json(
-        { error: 'Unable to load registrations' },
-        { status: 500 },
-      )
+    while (true) {
+      const from = page * REGISTRATION_PAGE_SIZE
+      const to = from + REGISTRATION_PAGE_SIZE - 1
+      const { data, error } = await supabaseAdmin
+        .from('registrations')
+        .select(columns)
+        .order('created_at', { ascending: false })
+        .order('id', { ascending: false })
+        .range(from, to)
+
+      if (error) {
+        console.error('Supabase error:', error)
+
+        return NextResponse.json(
+          { error: 'Unable to load registrations' },
+          { status: 500 },
+        )
+      }
+
+      registrations.push(...(data || []))
+
+      if (!data || data.length < REGISTRATION_PAGE_SIZE) {
+        break
+      }
+
+      page += 1
     }
 
-    return NextResponse.json(data || [])
+    return NextResponse.json(registrations)
   } catch (error) {
     console.error('API error:', error)
 
