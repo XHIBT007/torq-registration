@@ -15,7 +15,6 @@ import {
 import { EXPERIENCES } from '@/lib/torq-data'
 import { Button } from '@/components/ui/button'
 import { Reveal } from './reveal'
-import { useRegistration } from './registration'
 
 const ICONS = [
   Flame,
@@ -27,7 +26,6 @@ const ICONS = [
 ]
 
 export function Experiences() {
-  const { openVip } = useRegistration()
   const railRef = useRef<HTMLDivElement>(null)
 
   const cardRefs = useRef<(HTMLElement | null)[]>([])
@@ -602,18 +600,18 @@ export function Experiences() {
             <div className="flex items-center gap-2 text-amber-200">
               <Crown className="size-4" />
               <p className="text-[10px] font-bold uppercase tracking-[0.28em]">
-                VIP & Hospitality · Limited seats
+              VIP & Hospitality · TOR’Q 2026
               </p>
             </div>
             <h3 className="mt-3 text-2xl font-black uppercase tracking-tight text-white sm:text-3xl">
-              Take your place on the VIP grid.
+              A closer look at the TOR’Q experience.
             </h3>
             <p className="mt-3 text-sm leading-6 text-white/55 sm:text-base">
-              Curated access, elevated viewing and premium hospitality. Apply for VIP access while the grid is open.
+              Explore moments from the event and sign up to hear when the next edition is announced.
             </p>
           </div>
-          <Button size="lg" onClick={openVip} className="shrink-0">
-            Apply for VIP access
+          <Button size="lg" onClick={() => document.getElementById('updates')?.scrollIntoView({ behavior: 'smooth' })} className="shrink-0">
+            Next Edition Updates
             <ArrowRight className="ml-2 size-4" />
           </Button>
         </div>

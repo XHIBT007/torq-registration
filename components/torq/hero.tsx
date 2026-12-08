@@ -1,10 +1,8 @@
 'use client'
 
-import { ChevronDown, MapPin, Ticket } from 'lucide-react'
+import { ChevronDown, MapPin, ArrowDown } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
-import { Countdown } from './countdown'
-import { useRegistration } from './registration'
 import { EVENT } from '@/lib/torq-data'
 
 const STAGE_WIDTH = 790
@@ -230,7 +228,6 @@ function flightCurve(v: number) {
 }
 
 export function Hero() {
-  const { open } = useRegistration()
 
   const sectionRef = useRef<HTMLElement>(null)
 
@@ -1083,7 +1080,7 @@ export function Hero() {
                             : undefined
                   }
                 >
-                  From its Lagos roots, TOR’Q brings automotive
+                  From its Lagos roots, TOR’Q brought automotive
                   performance, culture and entertainment to Ibadan
                   for one special December edition.
                 </p>
@@ -1130,12 +1127,12 @@ export function Hero() {
                 >
                   <Button
                     size="lg"
-                    onClick={open}
+                    onClick={() => document.getElementById('gallery')?.scrollIntoView({ behavior: 'smooth' })}
                     className="h-11 w-full rounded-full bg-red-600 px-6 text-xs font-bold text-white shadow-lg shadow-black/30 transition-colors hover:bg-red-500 sm:h-14 sm:w-auto sm:px-8 sm:text-base"
                   >
-                    <Ticket className="mr-2 h-4 w-4 sm:h-5 sm:w-5" />
+                    <ArrowDown className="mr-2 h-4 w-4 sm:h-5 sm:w-5" />
 
-                    REGISTER NOW
+                    EXPLORE THE RECAP
                   </Button>
 
                 </div>
@@ -1238,12 +1235,9 @@ export function Hero() {
                 }}
               >
                 <p className="mb-2 text-[8px] uppercase tracking-[.35em] text-white/50 sm:mb-3 sm:text-[9px]">
-                  The Experience Begins In
+                  TOR’Q 2026 · EVENT COMPLETE
                 </p>
-
-                <Countdown
-                  date={EVENT.date}
-                />
+                <p className="text-sm font-bold uppercase tracking-[0.16em] text-white sm:text-base">Thank you, Ibadan.</p>
               </div>
             </div>
           </div>

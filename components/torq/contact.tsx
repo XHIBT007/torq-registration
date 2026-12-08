@@ -17,7 +17,6 @@ import {
 } from 'react'
 
 import { Reveal } from './reveal'
-import { useRegistration } from './registration'
 
 const DETAILS = [
   {
@@ -52,7 +51,6 @@ const DETAILS = [
 ]
 
 export function Contact() {
-  const { open } = useRegistration()
 
   const imageRef =
     useRef<HTMLDivElement>(null)
@@ -307,10 +305,7 @@ export function Contact() {
                       text-white/55
                     "
                   >
-                    Experience TOR&apos;Q in person,
-                    or reach out to our team for
-                    partnership, hospitality and
-                    general enquiries.
+                    TOR’Q 2026 is complete. Reach out to our team for partnership and general enquiries.
                   </p>
 
                 </Reveal>
@@ -389,7 +384,7 @@ export function Contact() {
 
                     <Button
                       size="lg"
-                      onClick={open}
+                      onClick={() => document.getElementById('updates')?.scrollIntoView({ behavior: 'smooth' })}
                       className="
                         group
                         h-13
@@ -416,7 +411,7 @@ export function Contact() {
                         "
                       />
 
-                      Register Now
+                      Next Edition Updates
 
                       <ArrowUpRight
                         className="

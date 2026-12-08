@@ -4,7 +4,6 @@ import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { Menu, Moon, Sun, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { useRegistration } from './registration'
 
 const LINKS = [
   { label: 'About', href: '#about' },
@@ -17,7 +16,6 @@ const LINKS = [
 ]
 
 export function Navbar() {
-  const { open } = useRegistration()
 
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
@@ -295,10 +293,10 @@ export function Navbar() {
         <div className="flex items-center gap-2">
           <Button
             size="lg"
-            onClick={open}
+            onClick={() => document.getElementById('updates')?.scrollIntoView({ behavior: 'smooth' })}
             className="hidden sm:inline-flex"
           >
-            Register Now
+            Next Edition Updates
           </Button>
 
           <button
@@ -430,10 +428,10 @@ export function Navbar() {
             className="mt-3 w-full"
             onClick={() => {
               setMenuOpen(false)
-              open()
+              document.getElementById('updates')?.scrollIntoView({ behavior: 'smooth' })
             }}
           >
-            Register Now
+            Next Edition Updates
           </Button>
         </div>
       </div>

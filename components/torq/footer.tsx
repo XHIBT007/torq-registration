@@ -10,7 +10,6 @@ import { Button } from '@/components/ui/button'
 import { EVENT } from '@/lib/torq-data'
 
 import { Reveal } from './reveal'
-import { useRegistration } from './registration'
 
 const LINKS = [
   { label: 'About', href: '#about' },
@@ -21,7 +20,6 @@ const LINKS = [
 ]
 
 export function Footer() {
-  const { open } = useRegistration()
 
   const backToTop = () => {
     window.scrollTo({
@@ -146,14 +144,14 @@ export function Footer() {
                   md:text-lg
                 "
               >
-                {EVENT.tagline}.
+                TOR’Q 2026 · {EVENT.location}.
                 <br />
-                {EVENT.dateLabel} · {EVENT.location}.
+                Thank you for being part of it.
               </p>
 
               <Button
                 size="lg"
-                onClick={open}
+                onClick={() => document.getElementById('updates')?.scrollIntoView({ behavior: 'smooth' })}
                 className="
                   group
                   h-13
@@ -176,7 +174,7 @@ export function Footer() {
 
                 <Ticket className="size-4" />
 
-                Register Now
+                Hear about the next edition
 
                 <ArrowUpRight
                   className="

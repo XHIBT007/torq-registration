@@ -9,15 +9,14 @@ import { Gallery } from '@/components/torq/gallery'
 import { Hero } from '@/components/torq/hero'
 import { IbadanEdition } from '@/components/torq/ibadan-edition'
 import { Navbar } from '@/components/torq/navbar'
+import { NextEditionSignup } from '@/components/torq/next-edition-signup'
 import { Partners } from '@/components/torq/partners'
-import { RegistrationProvider } from '@/components/torq/registration'
 import { Sponsors } from '@/components/torq/sponsors'
 import { TorqInMotion } from '@/components/torq/torq-in-motion'
 
 export function HomePage() {
   return (
-    <RegistrationProvider>
-      <div className="torq-site relative min-h-screen bg-background">
+    <div className="torq-site relative min-h-screen bg-background">
         <Navbar />
 
         <main>
@@ -35,11 +34,11 @@ export function HomePage() {
           <Partners />
           <Sponsors />
           <Faq />
+          <NextEditionSignup />
           <Contact />
         </main>
 
         <Footer />
-      </div>
-    </RegistrationProvider>
+    </div>
   )
 }

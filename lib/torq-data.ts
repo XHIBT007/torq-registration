@@ -177,83 +177,32 @@ export type FAQItem = {
 
 export const FAQS: FAQItem[] = [
   {
-    question:
-      "When and where does TOR'Q take place?",
-
-    answer:
-      "TOR'Q 2026 takes place on December 6, 2026 at The Ibadan civic centre in Ibadan, Nigeria.",
+    question: "When and where was TOR'Q 2026?",
+    answer: "TOR'Q 2026 took place on December 6, 2026 at The Ibadan Civic Centre in Ibadan, Nigeria.",
   },
-
   {
-    question:
-      "How do I register for TOR'Q?",
-
-    answer:
-      "Click REGISTER NOW and complete the registration form with your details. Once submitted, your registration will be reviewed by the TOR'Q team.",
+    question: "Can I still register for TOR'Q 2026?",
+    answer: "Registration for the 2026 event is closed. Sign up for next-edition updates on this page to hear when new event information is available.",
   },
-
   {
-    question:
-      "What happens after I register?",
-
-    answer:
-      "You'll receive a registration confirmation with your unique registration number. Your application will then be reviewed. If approved, you'll receive your official TOR'Q QR pass by email.",
+    question: "Where can I see moments from the event?",
+    answer: "Visit the gallery and TOR'Q archive on this page for photos from the event and previous editions.",
   },
-
   {
-    question:
-      "What do I need my QR pass for?",
-
-    answer:
-      "Your QR pass is your official digital access pass for TOR'Q. Keep it accessible on your phone or save the attached QR image. It will be scanned at the entrance during check-in.",
+    question: "How can I hear about the next edition?",
+    answer: "Use the email signup on this page. We’ll contact subscribers when there is news about the next TOR'Q edition.",
   },
-
   {
-    question:
-      "Can I participate as a driver or rider?",
-
-    answer:
-      "Yes. Drivers and riders can select their participant type during registration. Participation is subject to TOR'Q's safety, eligibility and event requirements.",
+    question: "I attended TOR'Q 2026. Who can I contact?",
+    answer: "For general enquiries, email partnerships@torq.ng and the TOR'Q team will direct your message.",
   },
-
   {
-    question:
-      "Can I display my car at TOR'Q?",
-
-    answer:
-      "Yes. Selected performance, modified, classic and enthusiast vehicles may be featured as part of the TOR'Q automotive experience. Vehicle display opportunities are subject to approval.",
+    question: "Is TOR'Q a racing event?",
+    answer: "TOR'Q celebrates motorsport culture through drifting, burnouts, stunt riding, performance cars, sim racing, music and immersive experiences.",
   },
-
   {
-    question:
-      "What is VIP access?",
-
-    answer:
-      "VIP access is a premium TOR'Q experience designed for guests who want elevated hospitality, exclusive viewing and a more private way to experience the event. VIP access is limited and subject to availability.",
-  },
-
-  {
-    question:
-      "Can I bring my family?",
-
-    answer:
-      "Yes. TOR'Q is designed to bring together motorsport enthusiasts, friends and families. Specific age and access requirements will be communicated ahead of the event.",
-  },
-
-  {
-    question:
-      "Is TOR'Q a racing event?",
-
-    answer:
-      "TOR'Q is not a conventional racing event. It is a celebration of motorsport culture featuring drifting, burnouts, stunt riding, performance cars, sim racing, music and immersive experiences.",
-  },
-
-  {
-    question:
-      "How can brands partner with TOR'Q?",
-
-    answer:
-      "Brands can partner with TOR'Q through sponsorships, experience partnerships, media partnerships and branded activations. Contact the TOR'Q team to discuss partnership opportunities.",
+    question: "How can brands partner with TOR'Q?",
+    answer: "Brands can discuss sponsorship, experience, media and activation opportunities with the TOR'Q team at partnerships@torq.ng.",
   },
 ]
 

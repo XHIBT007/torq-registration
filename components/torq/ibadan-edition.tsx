@@ -21,17 +21,17 @@ export function IbadanEdition() {
         <div className="max-w-3xl">
           <Reveal>
             <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.32em] text-red-300 sm:text-xs">
-              Lagos roots · One special Ibadan edition
+              TOR’Q 2026 · Ibadan
             </p>
           </Reveal>
           <Reveal delay={90}>
             <h2 id="ibadan-edition-title" className="text-3xl font-black uppercase leading-[0.95] tracking-[-0.035em] sm:text-4xl md:text-6xl">
-              TOR’Q comes to the city of brown roofs for one special December experience.
+              Ibadan showed up for TOR’Q.
             </h2>
           </Reveal>
           <Reveal delay={170}>
             <p className="mt-5 max-w-2xl text-sm leading-6 text-white/80 sm:text-base sm:leading-7">
-              Born from TOR’Q’s story in Lagos, the motorsport, culture and entertainment experience makes a one-time visit to Ibadan this December.
+              Thank you to everyone who joined us at The Ibadan Civic Centre for a day of motorsport, culture and entertainment. The 2026 edition is complete; revisit the moments in the gallery.
             </p>
           </Reveal>
           <Reveal delay={240}>
@@ -40,15 +40,15 @@ export function IbadanEdition() {
                 <MapPin className="h-5 w-5 sm:h-6 sm:w-6" />
               </span>
               <span className="min-w-0">
-                <span className="block text-[9px] font-bold uppercase tracking-[0.3em] text-red-300 sm:text-[10px]">Your destination · December 6, 2026</span>
+                <span className="block text-[9px] font-bold uppercase tracking-[0.3em] text-red-300 sm:text-[10px]">Thank you for joining us</span>
                 <span className="mt-1 block text-xl font-black uppercase leading-none tracking-[-0.03em] text-white sm:text-3xl md:text-4xl">The Ibadan civic centre</span>
                 <span className="mt-1 block text-[10px] font-semibold uppercase tracking-[0.18em] text-white/65 sm:text-xs">Ibadan, Nigeria</span>
               </span>
             </div>
           </Reveal>
           <Reveal delay={300}>
-            <a href="#experiences" className="mt-7 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-red-300 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400">
-              Explore the experience <ArrowDown className="h-4 w-4" />
+            <a href="#gallery" className="mt-7 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-red-300 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400">
+              Revisit the moments <ArrowDown className="h-4 w-4" />
             </a>
           </Reveal>
         </div>
