@@ -9,7 +9,7 @@ type FoodStampRsvp = {
   id: string
   name: string
   email: string
-  food_stamp_code: string
+  food_stamp_code: string | null
   food_stamp_sent_at: string | null
   food_stamp_redeemed_at: string | null
   created_at: string
@@ -152,15 +152,21 @@ export default function RefreshmentsAdminPage() {
                 <p className="truncate text-xs text-white/45 sm:hidden">{rsvp.email}</p>
               </div>
               <p className="hidden truncate text-xs text-white/60 sm:block">{rsvp.email}</p>
-              <code className="font-mono text-sm font-bold tracking-wider text-red-200">{rsvp.food_stamp_code}</code>
+              {rsvp.food_stamp_code ? (
+                <code className="font-mono text-sm font-bold tracking-wider text-red-200">{rsvp.food_stamp_code}</code>
+              ) : (
+                <span className="text-xs text-white/40">No stamp · limit reached</span>
+              )}
               <div>
-                {rsvp.food_stamp_redeemed_at ? (
+                {!rsvp.food_stamp_code ? (
+                  <span className="text-xs text-white/40">RSVP only</span>
+                ) : rsvp.food_stamp_redeemed_at ? (
                   <span className="inline-flex items-center gap-1 text-xs font-semibold text-green-300"><CheckCircle2 className="size-4" /> Redeemed</span>
                 ) : (
                   <button
                     type="button"
                     disabled={redeeming === rsvp.food_stamp_code}
-                    onClick={() => void redeem(rsvp.food_stamp_code)}
+                    onClick={() => void redeem(rsvp.food_stamp_code!)}
                     className="inline-flex items-center gap-1 rounded-md bg-red-600 px-3 py-2 text-[10px] font-bold uppercase tracking-wider hover:bg-red-500 disabled:opacity-50"
                   >
                     <TicketCheck className="size-3.5" /> {redeeming === rsvp.food_stamp_code ? 'Working…' : 'Redeem'}

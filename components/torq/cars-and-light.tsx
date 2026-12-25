@@ -22,7 +22,9 @@ export function CarsAndLight() {
       })
       const data = await response.json()
       if (!response.ok) throw new Error(data.error || 'Unable to save your RSVP.')
-      setMessage(`You’re registered. Your one-time refreshment stamp has been sent to ${email.trim()}. Show the code from your email at the refreshment point to claim one refreshment.`)
+      setMessage(data.foodStampIssued
+        ? `You’re registered. Your one-time refreshment stamp has been sent to ${email.trim()}. Show the code from your email at the refreshment point to claim one refreshment.`
+        : `You’re registered. We’ve reached the 300-stamp limit, so your confirmation email won’t include a refreshment stamp.`)
       setName('')
       setEmail('')
       setConsent(false)
