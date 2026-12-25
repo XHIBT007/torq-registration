@@ -48,7 +48,7 @@ begin
     return;
   end if;
 
-  if (select count(*) from public.cars_and_light_rsvps where food_stamp_code is not null) < 300 then
+  if (select count(*) from public.cars_and_light_rsvps as existing_rsvp where existing_rsvp.food_stamp_code is not null) < 300 then
     assigned_code := upper(substr(replace(gen_random_uuid()::text, '-', ''), 1, 10));
   else
     assigned_code := null;
