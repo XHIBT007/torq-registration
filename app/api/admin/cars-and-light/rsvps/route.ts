@@ -42,7 +42,7 @@ export async function GET(request: Request) {
   const { data, error, count } = await query
   if (error) {
     console.error('Cars & Light RSVP admin search error:', error)
-    return NextResponse.json({ error: 'Unable to load food stamps.' }, { status: 500 })
+    return NextResponse.json({ error: 'Unable to load Pit Stop Passes.' }, { status: 500 })
   }
 
   return NextResponse.json({ rsvps: data || [], total: count || 0, offset, pageSize: PAGE_SIZE })
@@ -56,7 +56,7 @@ export async function POST(request: Request) {
     const body = await request.json()
     const code = typeof body?.code === 'string' ? body.code.trim().toUpperCase() : ''
     if (!/^[A-F0-9]{10}$/.test(code)) {
-      return NextResponse.json({ error: 'Enter a valid 10-character food stamp number.' }, { status: 400 })
+      return NextResponse.json({ error: 'Enter a valid 10-character Pit Stop Pass code.' }, { status: 400 })
     }
 
     const { data: redeemed, error } = await supabaseAdmin
@@ -68,8 +68,8 @@ export async function POST(request: Request) {
       .maybeSingle()
 
     if (error) {
-      console.error('Cars & Light food stamp redemption error:', error)
-      return NextResponse.json({ error: 'Unable to redeem this food stamp.' }, { status: 500 })
+      console.error('Cars & Light Pit Stop Pass redemption error:', error)
+      return NextResponse.json({ error: 'Unable to redeem this Pit Stop Pass.' }, { status: 500 })
     }
     if (redeemed) return NextResponse.json({ rsvp: redeemed })
 
@@ -80,14 +80,14 @@ export async function POST(request: Request) {
       .maybeSingle()
 
     if (lookupError) {
-      console.error('Cars & Light food stamp lookup error:', lookupError)
-      return NextResponse.json({ error: 'Unable to verify this food stamp.' }, { status: 500 })
+      console.error('Cars & Light Pit Stop Pass lookup error:', lookupError)
+      return NextResponse.json({ error: 'Unable to verify this Pit Stop Pass.' }, { status: 500 })
     }
-    if (!existing) return NextResponse.json({ error: 'Food stamp not found.' }, { status: 404 })
+    if (!existing) return NextResponse.json({ error: 'Pit Stop Pass not found.' }, { status: 404 })
 
-    return NextResponse.json({ error: 'This food stamp has already been redeemed.', rsvp: existing }, { status: 409 })
+    return NextResponse.json({ error: 'This Pit Stop Pass has already been redeemed.', rsvp: existing }, { status: 409 })
   } catch (error) {
-    console.error('Cars & Light food stamp redemption request error:', error)
-    return NextResponse.json({ error: 'Unable to redeem this food stamp.' }, { status: 500 })
+    console.error('Cars & Light Pit Stop Pass redemption request error:', error)
+    return NextResponse.json({ error: 'Unable to redeem this Pit Stop Pass.' }, { status: 500 })
   }
 }

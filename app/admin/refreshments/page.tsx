@@ -81,11 +81,11 @@ export default function RefreshmentsAdminPage() {
         body: JSON.stringify({ code }),
       })
       const data = await response.json()
-      if (!response.ok) throw new Error(data.error || 'Unable to redeem this food stamp.')
+      if (!response.ok) throw new Error(data.error || 'Unable to redeem this Pit Stop Pass.')
       setRsvps((current) => current.map((rsvp) => rsvp.id === data.rsvp.id ? data.rsvp : rsvp))
-      setMessage(`Food stamp redeemed for ${data.rsvp.name}.`)
+      setMessage(`Pit Stop Pass redeemed for ${data.rsvp.name}.`)
     } catch (redeemError) {
-      setError(redeemError instanceof Error ? redeemError.message : 'Unable to redeem this food stamp.')
+      setError(redeemError instanceof Error ? redeemError.message : 'Unable to redeem this Pit Stop Pass.')
     } finally {
       setRedeeming('')
     }
@@ -99,8 +99,8 @@ export default function RefreshmentsAdminPage() {
         <header className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.3em] text-red-400">TOR’Q · Cars &amp; Light</p>
-            <h1 className="mt-2 text-3xl font-black uppercase sm:text-4xl">Refreshment stamps</h1>
-            <p className="mt-2 text-sm text-white/55">Look up a code and mark its one-time refreshment redemption.</p>
+            <h1 className="mt-2 text-3xl font-black uppercase sm:text-4xl">Pit Stop Passes</h1>
+            <p className="mt-2 text-sm text-white/55">Look up a pass and mark the food and drink redemption.</p>
           </div>
           <Link href="/admin/check-in" className="inline-flex items-center gap-2 rounded-lg border border-white/15 px-4 py-2 text-sm font-semibold text-white/70 hover:bg-white/10">
             <ArrowLeft className="size-4" /> Event check-in
@@ -121,12 +121,12 @@ export default function RefreshmentsAdminPage() {
         </div>
 
         <form onSubmit={search} className="mb-5 flex flex-col gap-3 sm:flex-row">
-          <label htmlFor="food-stamp-search" className="sr-only">Search name, email or food stamp number</label>
+          <label htmlFor="food-stamp-search" className="sr-only">Search name, email or Pit Stop Pass code</label>
           <input
             id="food-stamp-search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search name, email or stamp number"
+            placeholder="Search name, email or pass code"
             className="h-12 min-w-0 flex-1 rounded-lg border border-white/15 bg-white/[0.04] px-4 text-sm outline-none placeholder:text-white/35 focus:border-red-400"
           />
           <button className="inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-red-600 px-5 text-xs font-bold uppercase tracking-wider hover:bg-red-500">
@@ -139,12 +139,12 @@ export default function RefreshmentsAdminPage() {
 
         <div className="overflow-hidden rounded-xl border border-white/10">
           <div className="grid grid-cols-[1fr_auto] gap-4 border-b border-white/10 bg-white/[0.04] px-4 py-3 text-[10px] font-bold uppercase tracking-wider text-white/45 sm:grid-cols-[1.2fr_1fr_0.85fr_auto]">
-            <span>Guest</span><span className="hidden sm:block">Email</span><span>Stamp number</span><span>Status</span>
+            <span>Guest</span><span className="hidden sm:block">Email</span><span>Pass code</span><span>Status</span>
           </div>
           {loading ? (
             <p className="p-6 text-sm text-white/50">Loading RSVP list…</p>
           ) : rsvps.length === 0 ? (
-            <p className="p-6 text-sm text-white/50">No matching food stamps.</p>
+            <p className="p-6 text-sm text-white/50">No matching Pit Stop Passes.</p>
           ) : rsvps.map((rsvp) => (
             <article key={rsvp.id} className="grid grid-cols-[1fr_auto] items-center gap-4 border-b border-white/10 px-4 py-4 last:border-b-0 sm:grid-cols-[1.2fr_1fr_0.85fr_auto]">
               <div className="min-w-0">
@@ -155,7 +155,7 @@ export default function RefreshmentsAdminPage() {
               {rsvp.food_stamp_code ? (
                 <code className="font-mono text-sm font-bold tracking-wider text-red-200">{rsvp.food_stamp_code}</code>
               ) : (
-                <span className="text-xs text-white/40">No stamp · limit reached</span>
+                <span className="text-xs text-white/40">No pass · limit reached</span>
               )}
               <div>
                 {!rsvp.food_stamp_code ? (

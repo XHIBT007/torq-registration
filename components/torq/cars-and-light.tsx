@@ -23,8 +23,8 @@ export function CarsAndLight() {
       const data = await response.json()
       if (!response.ok) throw new Error(data.error || 'Unable to save your RSVP.')
       setMessage(data.foodStampIssued
-        ? `You’re registered. Your one-time refreshment stamp has been sent to ${email.trim()}. Show the code from your email at the refreshment point to claim one refreshment.`
-        : `You’re registered. We’ve reached the 300-stamp limit, so your confirmation email won’t include a refreshment stamp.`)
+        ? `You’re registered. Your TOR’Q Pit Stop Pass has been sent to ${email.trim()}. Show the code at the refreshment point to claim your food and drink.`
+        : `You’re registered. All 300 TOR’Q Pit Stop Passes are taken, so your confirmation email won’t include one.`)
       setName('')
       setEmail('')
       setConsent(false)
@@ -111,7 +111,7 @@ export function CarsAndLight() {
             </div>
             <label className="flex items-start gap-3 text-xs leading-5 text-white/55">
               <input type="checkbox" required checked={consent} onChange={(event) => setConsent(event.target.checked)} className="mt-1 accent-red-500" />
-              <span>TOR’Q may use these details to manage my RSVP, send my food stamp code, and share essential Cars &amp; Light event updates.</span>
+              <span>TOR’Q may use these details to manage my RSVP, send my Pit Stop Pass, and share essential Cars &amp; Light event updates.</span>
             </label>
             <button disabled={busy} className="inline-flex h-12 w-full items-center justify-center gap-2 bg-red-600 px-6 text-xs font-bold uppercase tracking-[0.18em] text-white transition hover:bg-red-500 disabled:opacity-60">
               {busy ? 'Saving your RSVP…' : 'Count me in'} <ArrowRight className="size-4" />
