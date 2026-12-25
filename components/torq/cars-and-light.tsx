@@ -22,7 +22,7 @@ export function CarsAndLight() {
       })
       const data = await response.json()
       if (!response.ok) throw new Error(data.error || 'Unable to save your RSVP.')
-      setMessage('You’re on the RSVP list. Thanks for being part of it.')
+      setMessage('You’re on the RSVP list. Check your inbox for your one-time food stamp code.')
       setName('')
       setEmail('')
       setConsent(false)
@@ -109,7 +109,7 @@ export function CarsAndLight() {
             </div>
             <label className="flex items-start gap-3 text-xs leading-5 text-white/55">
               <input type="checkbox" required checked={consent} onChange={(event) => setConsent(event.target.checked)} className="mt-1 accent-red-500" />
-              <span>TOR’Q may use these details to manage my RSVP and send essential Cars &amp; Light event updates.</span>
+              <span>TOR’Q may use these details to manage my RSVP, send my food stamp code, and share essential Cars &amp; Light event updates.</span>
             </label>
             <button disabled={busy} className="inline-flex h-12 w-full items-center justify-center gap-2 bg-red-600 px-6 text-xs font-bold uppercase tracking-[0.18em] text-white transition hover:bg-red-500 disabled:opacity-60">
               {busy ? 'Saving your RSVP…' : 'Count me in'} <ArrowRight className="size-4" />
