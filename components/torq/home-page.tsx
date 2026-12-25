@@ -1,7 +1,7 @@
 'use client'
 
 import { About } from '@/components/torq/about'
-import { CarsAndLight } from '@/components/torq/cars-and-light'
+import { CarsAndLightTeaser } from '@/components/torq/cars-and-light-teaser'
 import { Contact } from '@/components/torq/contact'
 import { Experiences } from '@/components/torq/experiences'
 import { Faq } from '@/components/torq/faq'
@@ -23,7 +23,7 @@ export function HomePage() {
         <main>
           <Hero />
           <IbadanEdition />
-          <CarsAndLight />
+          <CarsAndLightTeaser />
 
           {/* VISUAL IMPACT */}
           <Gallery />

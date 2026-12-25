@@ -52,9 +52,9 @@ export function CarsAndLight() {
           <p className="mb-5 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.32em] text-red-300 sm:text-xs">
             <Sparkles className="size-4" /> TOR’Q presents
           </p>
-          <h2 id="cars-and-light-title" className="text-5xl font-black uppercase leading-[0.88] tracking-[-0.055em] sm:text-6xl md:text-7xl">
+          <h1 id="cars-and-light-title" className="text-5xl font-black uppercase leading-[0.88] tracking-[-0.055em] sm:text-6xl md:text-7xl">
             Cars <span className="text-red-500">&amp;</span> Light
-          </h2>
+          </h1>
           <p className="mt-7 text-xl font-black uppercase leading-tight tracking-[-0.02em] sm:text-2xl">
             The engines aren’t done. Neither are we.
             <span className="mt-2 block text-red-300">Double the Experience. Double the Excitement.</span>
@@ -78,7 +78,7 @@ export function CarsAndLight() {
           <h3 className="mt-3 text-3xl font-black uppercase tracking-[-0.035em]">RSVP for Cars &amp; Light</h3>
           <p className="mt-3 text-sm leading-6 text-white/60">Add your details to RSVP for the night. We’ll share any event updates as they’re confirmed.</p>
 
-          <form onSubmit={submit} className="mt-7 space-y-4">
+          <form id="rsvp" onSubmit={submit} className="mt-7 space-y-4">
             <div>
               <label htmlFor="cars-light-name" className="mb-2 block text-xs font-semibold uppercase tracking-wider text-white/70">Your name</label>
               <input

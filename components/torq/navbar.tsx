@@ -6,7 +6,7 @@ import { Menu, Moon, Sun, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
 const LINKS = [
-  { label: 'Cars & Light', href: '#cars-and-light' },
+  { label: 'Cars & Light', href: '/cars-and-light' },
   { label: 'About', href: '#about' },
   { label: 'Experiences', href: '#experiences' },
   { label: 'VIP Access', href: '#vip-access' },
@@ -294,7 +294,7 @@ export function Navbar() {
         <div className="flex items-center gap-2">
           <Button
             size="lg"
-            onClick={() => document.getElementById('cars-and-light')?.scrollIntoView({ behavior: 'smooth' })}
+            onClick={() => window.location.assign('/cars-and-light#rsvp')}
             className="hidden sm:inline-flex"
           >
             RSVP: Cars &amp; Light
@@ -429,7 +429,7 @@ export function Navbar() {
             className="mt-3 w-full"
             onClick={() => {
               setMenuOpen(false)
-              document.getElementById('cars-and-light')?.scrollIntoView({ behavior: 'smooth' })
+              window.location.assign('/cars-and-light#rsvp')
             }}
           >
             RSVP: Cars &amp; Light
