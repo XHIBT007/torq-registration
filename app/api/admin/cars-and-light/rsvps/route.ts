@@ -4,6 +4,7 @@ import { supabaseAdmin } from '@/lib/supabase-admin'
 
 const RSVP_FIELDS = 'id, name, email, food_stamp_code, food_stamp_sent_at, food_stamp_redeemed_at, created_at'
 const MAX_QUERY_LENGTH = 100
+const PAGE_SIZE = 500
 
 function escapeSearchQuery(value: string) {
   return value
@@ -23,25 +24,28 @@ export async function GET(request: Request) {
 
   const { searchParams } = new URL(request.url)
   const rawQuery = searchParams.get('q')?.trim().replace(/[\u0000-\u001F\u007F]/g, '').slice(0, MAX_QUERY_LENGTH) || ''
+  const requestedOffset = Number.parseInt(searchParams.get('offset') || '0', 10)
+  const offset = Number.isFinite(requestedOffset) ? Math.max(0, Math.min(requestedOffset, 1_000_000)) : 0
 
   let query = supabaseAdmin
     .from('cars_and_light_rsvps')
-    .select(RSVP_FIELDS)
+    .select(RSVP_FIELDS, { count: 'exact' })
     .order('created_at', { ascending: false })
-    .limit(500)
+    .order('id', { ascending: false })
+    .range(offset, offset + PAGE_SIZE - 1)
 
   if (rawQuery) {
     const safeQuery = escapeSearchQuery(rawQuery)
     query = query.or(`name.ilike.%${safeQuery}%,email.ilike.%${safeQuery}%,food_stamp_code.ilike.%${safeQuery}%`)
   }
 
-  const { data, error } = await query
+  const { data, error, count } = await query
   if (error) {
     console.error('Cars & Light RSVP admin search error:', error)
     return NextResponse.json({ error: 'Unable to load food stamps.' }, { status: 500 })
   }
 
-  return NextResponse.json(data || [])
+  return NextResponse.json({ rsvps: data || [], total: count || 0, offset, pageSize: PAGE_SIZE })
 }
 
 export async function POST(request: Request) {

@@ -18,6 +18,8 @@ type FoodStampRsvp = {
 export default function RefreshmentsAdminPage() {
   const [rsvps, setRsvps] = useState<FoodStampRsvp[]>([])
   const [query, setQuery] = useState('')
+  const [total, setTotal] = useState(0)
+  const [offset, setOffset] = useState(0)
   const [loading, setLoading] = useState(true)
   const [redeeming, setRedeeming] = useState('')
   const [message, setMessage] = useState('')
@@ -32,17 +34,21 @@ export default function RefreshmentsAdminPage() {
     return session.access_token
   }
 
-  async function loadRsvps(search = '') {
+  async function loadRsvps(search = query.trim(), nextOffset = 0) {
     setLoading(true)
     setError('')
     try {
       const token = await getToken()
-      const response = await fetch(`/api/admin/cars-and-light/rsvps${search ? `?q=${encodeURIComponent(search)}` : ''}`, {
+      const params = new URLSearchParams({ offset: String(nextOffset) })
+      if (search) params.set('q', search)
+      const response = await fetch(`/api/admin/cars-and-light/rsvps?${params}`, {
         headers: { Authorization: `Bearer ${token}` },
       })
       const data = await response.json()
       if (!response.ok) throw new Error(data.error || 'Unable to load RSVPs.')
-      setRsvps(data)
+      setRsvps(data.rsvps)
+      setTotal(data.total)
+      setOffset(data.offset)
     } catch (loadError) {
       setError(loadError instanceof Error ? loadError.message : 'Unable to load RSVPs.')
     } finally {
@@ -57,7 +63,7 @@ export default function RefreshmentsAdminPage() {
   async function search(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     setMessage('')
-    await loadRsvps(query.trim())
+    await loadRsvps(query.trim(), 0)
   }
 
   async function redeem(code: string) {
@@ -105,7 +111,7 @@ export default function RefreshmentsAdminPage() {
           <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
             <p className="text-xs font-bold uppercase tracking-wider text-white/45">Showing</p>
             <p className="mt-2 text-2xl font-bold">{loading ? '—' : rsvps.length}</p>
-            <p className="text-xs text-white/45">RSVPs (up to 500)</p>
+            <p className="text-xs text-white/45">{total.toLocaleString()} total matching RSVPs</p>
           </div>
           <div className="rounded-xl border border-green-500/20 bg-green-500/[0.04] p-4">
             <p className="text-xs font-bold uppercase tracking-wider text-green-300/60">Redeemed in view</p>
@@ -164,6 +170,15 @@ export default function RefreshmentsAdminPage() {
             </article>
           ))}
         </div>
+        {total > 500 && (
+          <div className="mt-4 flex items-center justify-between gap-4 text-sm">
+            <p className="text-white/50">Showing {offset + 1}–{Math.min(offset + rsvps.length, total)} of {total.toLocaleString()}</p>
+            <div className="flex gap-2">
+              <button type="button" disabled={loading || offset === 0} onClick={() => void loadRsvps(query.trim(), Math.max(0, offset - 500))} className="rounded-md border border-white/15 px-3 py-2 text-xs font-semibold disabled:opacity-40">Previous</button>
+              <button type="button" disabled={loading || offset + rsvps.length >= total} onClick={() => void loadRsvps(query.trim(), offset + 500)} className="rounded-md border border-white/15 px-3 py-2 text-xs font-semibold disabled:opacity-40">Next</button>
+            </div>
+          </div>
+        )}
         <p className="mt-4 text-xs leading-5 text-white/40">Only authorized TOR’Q admins can view this list. Each stamp can be redeemed once.</p>
       </div>
     </main>

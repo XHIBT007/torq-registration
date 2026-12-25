@@ -22,7 +22,7 @@ export function CarsAndLight() {
       })
       const data = await response.json()
       if (!response.ok) throw new Error(data.error || 'Unable to save your RSVP.')
-      setMessage('You’re on the RSVP list. Check your inbox for your one-time food stamp code.')
+      setMessage(`You’re registered. Your one-time refreshment stamp has been sent to ${email.trim()}. Show the code from your email at the refreshment point to claim one refreshment.`)
       setName('')
       setEmail('')
       setConsent(false)
