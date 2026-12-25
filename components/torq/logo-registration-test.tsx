@@ -32,15 +32,6 @@ const INITIAL_PIECES: Piece[] = [
     rotation: 0,
   },
   {
-    id: '26',
-    name: '26',
-    src: '/images/torq-components/torq-26-transparent.png',
-    x: 275,
-    y: 105,
-    width: 80,
-    rotation: 0,
-  },
-  {
     id: 'r',
     name: 'R',
     src: '/images/torq-components/r_section.png',

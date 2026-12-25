@@ -79,26 +79,6 @@ const COMPONENTS: Record<string, ComponentData> = {
     motionType: 1,
   },
 
-  number26: {
-    x: 247.95,
-    y: 108.56,
-    width: 38,
-    rotation: 0,
-    flightX: 80,
-    flightY: -900,
-    rotateX: 280,
-    rotateY: 350,
-    rotateZ: 360,
-    depth: 0.9,
-    spinX: 0.55,
-    spinY: 0.7,
-    spinZ: 0.8,
-    microX: 4,
-    microY: 3,
-    phase: 2.9,
-    motionType: 0,
-  },
-
   r: {
     x: 266.87,
     y: 32.9,
@@ -1394,21 +1374,6 @@ export function Hero() {
                   src="/images/torq-components/turbine.png"
                   data={
                     COMPONENTS.turbine
-                  }
-                  release={
-                    release
-                  }
-                  explosion={
-                    explosion
-                  }
-                />
-
-                {/* 26 */}
-
-                <MechanicalPiece
-                  src="/images/torq-components/torq-26-transparent.png"
-                  data={
-                    COMPONENTS.number26
                   }
                   release={
                     release
