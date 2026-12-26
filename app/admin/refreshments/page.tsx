@@ -46,9 +46,22 @@ export default function RefreshmentsAdminPage() {
       })
       const data = await response.json()
       if (!response.ok) throw new Error(data.error || 'Unable to load RSVPs.')
-      setRsvps(data.rsvps)
-      setTotal(data.total)
-      setOffset(data.offset)
+      const nextRsvps = Array.isArray(data?.rsvps)
+        ? data.rsvps
+        : Array.isArray(data?.data)
+          ? data.data
+          : Array.isArray(data)
+            ? data
+            : null
+
+      if (!nextRsvps) {
+        console.error('Unexpected admin RSVP response shape.')
+        throw new Error('Unable to load Pit Stop Passes. Refresh and try again.')
+      }
+
+      setRsvps(nextRsvps)
+      setTotal(Number.isFinite(data?.total) ? data.total : nextRsvps.length)
+      setOffset(Number.isFinite(data?.offset) ? data.offset : nextOffset)
     } catch (loadError) {
       setError(loadError instanceof Error ? loadError.message : 'Unable to load RSVPs.')
     } finally {
