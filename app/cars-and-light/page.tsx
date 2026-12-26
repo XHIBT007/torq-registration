@@ -6,10 +6,10 @@ import { TorqLogo } from '@/components/torq/logo'
 
 export const metadata: Metadata = {
   title: 'Cars & Light',
-  description: 'One more night, one more spectacle. Join TOR’Q at FAVOS, Bodija on December 31 for Cars & Light.',
+  description: 'One more night, one more spectacle. Join TOR’Q at FAVOS, Bodija on December 31 from 18:00 GMT for Cars & Light, a countdown to the new year, and fireworks.',
   openGraph: {
     title: 'Cars & Light | TOR’Q',
-    description: 'The engines aren’t done. Neither are we. December 31 at FAVOS, Bodija.',
+    description: 'The engines aren’t done. Neither are we. December 31 from 18:00 GMT at FAVOS, Bodija. Countdown to the new year and fireworks at midnight.',
     url: '/cars-and-light',
   },
 }

@@ -24,11 +24,12 @@ export function CarsAndLightTeaser() {
           </h2>
           <p className="mt-5 text-xl font-black uppercase tracking-[-0.02em] sm:text-2xl">One more night. One more spectacle.</p>
           <p className="mt-4 max-w-2xl text-sm leading-7 text-white/70 sm:text-base">
-            The engines aren’t done. Neither are we. December 31 at FAVOS, Bodija: cars, music, immersive lights, and a fireworks finale. Hosted by BSA.
+            The engines aren’t done. Neither are we. December 31 from 18:00 GMT at FAVOS, Bodija: cars, music, a midnight countdown, and fireworks. Hosted by BSA.
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs font-bold uppercase tracking-[0.16em] text-white/75">
             <span className="inline-flex items-center gap-2"><MapPin className="size-4 text-red-400" /> FAVOS, Bodija</span>
             <span>December 31, 2026</span>
+            <span>18:00 GMT</span>
           </div>
         </div>
         <Link

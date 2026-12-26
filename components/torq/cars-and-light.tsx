@@ -1,7 +1,20 @@
 'use client'
 
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { ArrowRight, CheckCircle2, MapPin, Sparkles } from 'lucide-react'
+
+const NEW_YEAR_TARGET = new Date('2027-01-01T00:00:00+01:00').getTime()
+
+function getCountdown(now: number) {
+  const totalSeconds = Math.max(0, Math.floor((NEW_YEAR_TARGET - now) / 1000))
+  return {
+    days: Math.floor(totalSeconds / 86_400),
+    hours: Math.floor((totalSeconds % 86_400) / 3_600),
+    minutes: Math.floor((totalSeconds % 3_600) / 60),
+    seconds: totalSeconds % 60,
+    finished: totalSeconds === 0,
+  }
+}
 
 export function CarsAndLight() {
   const [name, setName] = useState('')
@@ -9,6 +22,14 @@ export function CarsAndLight() {
   const [consent, setConsent] = useState(false)
   const [message, setMessage] = useState('')
   const [busy, setBusy] = useState(false)
+  const [countdown, setCountdown] = useState<ReturnType<typeof getCountdown> | null>(null)
+
+  useEffect(() => {
+    const updateCountdown = () => setCountdown(getCountdown(Date.now()))
+    updateCountdown()
+    const timer = window.setInterval(updateCountdown, 1000)
+    return () => window.clearInterval(timer)
+  }, [])
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -65,13 +86,40 @@ export function CarsAndLight() {
             The celebration doesn’t end at TOR’Q. On December 31, we’re shutting down FAVOS, Bodija for Cars &amp; Light—a night where the madness of motorsport meets the magic of the season.
           </p>
           <p className="mt-4 max-w-2xl text-sm leading-7 text-white/75 sm:text-base">
-            One more night of standout cars, music, immersive lights, and a fireworks finale.
+            One more night of standout cars, music, and immersive lights, then a countdown to the new year and fireworks at midnight.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs font-bold uppercase tracking-[0.16em]">
             <span className="inline-flex items-center gap-2 text-white"><MapPin className="size-4 text-red-400" /> FAVOS, Bodija</span>
             <span className="text-white/65">December 31, 2026</span>
+            <span className="text-white/65">18:00 GMT</span>
             <span className="text-red-300">Hosted by BSA</span>
+          </div>
+
+          <div className="mt-8 max-w-2xl border border-red-500/30 bg-black/55 p-5 sm:p-6">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-red-300">Countdown to 2027</p>
+                <p className="mt-2 text-sm font-semibold text-white/75">Midnight countdown · fireworks finale</p>
+              </div>
+              {countdown?.finished ? (
+                <p className="text-2xl font-black uppercase tracking-wide text-white">Happy New Year!</p>
+              ) : (
+                <div role="timer" aria-label="Countdown to midnight on New Year's Eve" aria-live="off" className="grid grid-cols-4 gap-2 text-center sm:gap-3">
+                  {([
+                    ['Days', countdown?.days],
+                    ['Hours', countdown?.hours],
+                    ['Minutes', countdown?.minutes],
+                    ['Seconds', countdown?.seconds],
+                  ] as const).map(([label, value]) => (
+                    <div key={label} className="min-w-12 rounded border border-white/10 bg-white/[0.04] px-2 py-2 sm:min-w-14">
+                      <p className="font-mono text-xl font-bold tabular-nums text-white sm:text-2xl">{value === undefined ? '··' : String(value).padStart(2, '0')}</p>
+                      <p className="mt-1 text-[8px] font-bold uppercase tracking-wider text-white/45">{label}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
         </div>
 
