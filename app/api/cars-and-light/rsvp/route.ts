@@ -44,6 +44,13 @@ export async function POST(request: Request) {
     })
 
     const rsvp = (Array.isArray(data) ? data[0] : data) as FoodStampRsvp | null
+    if (error?.code === 'P0001' && error.message.includes('CARS_AND_LIGHT_EMAIL_ALREADY_REGISTERED')) {
+      return NextResponse.json(
+        { error: 'This email is already registered for Cars & Light.' },
+        { status: 409 },
+      )
+    }
+
     if (error || !rsvp) {
       console.error('Cars & Light RSVP registration error:', error)
       return NextResponse.json({ error: 'Unable to save your RSVP right now. Please try again.' }, { status: 500 })
